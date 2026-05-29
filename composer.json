@@ -1,0 +1,64 @@
+{
+    "name": "markuska/laravel-czsk",
+    "description": "Validácie a lookupy českých a slovenských identifikátorov pre Laravel — IČO, DIČ, IČ DPH, rodné číslo, IBAN + ARES/Finstat company lookup.",
+    "keywords": ["laravel", "czech", "slovak", "ico", "dic", "rodne-cislo", "iban", "ares", "validation"],
+    "homepage": "https://github.com/darangonaut/laravel-czsk",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Peter Markuška",
+            "email": "markus48@gmail.com",
+            "homepage": "https://markuska.cz",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0 || ^12.0",
+        "illuminate/support": "^11.0 || ^12.0",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "larastan/larastan": "^2.9 || ^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0 || ^10.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0",
+        "rector/rector": "^1.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Markuska\\Czsk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Markuska\\Czsk\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "analyse": "vendor/bin/phpstan analyse",
+        "format": "vendor/bin/pint",
+        "rector": "vendor/bin/rector process --dry-run"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Markuska\\Czsk\\CzskServiceProvider"
+            ],
+            "aliases": {
+                "Czsk": "Markuska\\Czsk\\Facades\\Czsk"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
