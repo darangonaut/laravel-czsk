@@ -10,5 +10,6 @@
 /pint.json           export-ignore
 /rector.php          export-ignore
 /CHANGELOG.md        export-ignore
+/ANNOUNCEMENT.md     export-ignore
 
 * text=auto eol=lf
