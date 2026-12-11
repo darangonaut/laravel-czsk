@@ -6,4 +6,7 @@ parameters:
     paths:
         - src
         - config
+    # Package config lives in ./config, not in the testbench app's config_path().
+    configDirectories:
+        - config
     tmpDir: .phpstan.cache

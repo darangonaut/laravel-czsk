@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
@@ -12,12 +11,12 @@ return RectorConfig::configure()
         __DIR__.'/config',
         __DIR__.'/tests',
     ])
-    ->withPhpSets(php83: true)
+    // Bez argumentov = sety podľa "require.php" v composer.json (^8.2).
+    ->withPhpSets()
     ->withSets([
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,
         SetList::TYPE_DECLARATION,
-        LevelSetList::UP_TO_PHP_83,
     ])
     ->withSkip([
         __DIR__.'/tests/Pest.php',
