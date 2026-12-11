@@ -16,6 +16,17 @@ reálnym vzorkám z verejných registrov (pozri `tests/`).
 composer require markuska/laravel-czsk
 ```
 
+> **Kým balík nie je na Packagiste**, nainštaluješ ho priamo z GitHubu ako VCS
+> repozitár:
+>
+> ```bash
+> composer config repositories.laravel-czsk vcs https://github.com/darangonaut/laravel-czsk
+> composer require markuska/laravel-czsk:dev-main
+> ```
+>
+> Po vydaní na Packagiste stačí repozitár odobrať
+> (`composer config --unset repositories.laravel-czsk`) a prejsť na `^1.0`.
+
 Package sa autoregistruje (Laravel package discovery). Voliteľne publikuj config:
 
 ```bash
@@ -101,7 +112,7 @@ Czsk::companySk('35697270'); // explicitne SK (Finstat ak je kľúč, inak RPO)
 
 - **CZ** → verejné [ARES REST API](https://ares.gov.cz/swagger-ui/) (bez kľúča).
 - **SK** → [Finstat](https://www.finstat.sk/api) (platený kľúč v configu), s automatickým
-  fallbackom na verejné [RPO API](https://api.statistics.sk/rpo/v1/) Štatistického úradu SR.
+  fallbackom na verejné RPO API Štatistického úradu SR (`https://api.statistics.sk/rpo/v1`, bez kľúča).
 
 Výsledky sa cachujú (default 24 h, ukladá sa len pole — nie value object). Konfig:
 

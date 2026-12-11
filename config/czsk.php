@@ -38,7 +38,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | CZ subjekty sa ťahajú z verejného ARES REST API (bez kľúča).
-    | SK subjekty z Finstatu (vyžaduje API kľúč) alebo ako fallback z ORSR.
+    | SK subjekty z Finstatu (vyžaduje API kľúč) alebo ako fallback z verejného
+    | RPO API Štatistického úradu SR (bez kľúča).
     |
     */
     'lookup' => [

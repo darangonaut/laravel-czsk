@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use JsonSerializable;
 
 /**
- * Znormalizovaný výstup company lookupu, nezávislý od zdroja (ARES/Finstat/ORSR).
+ * Znormalizovaný výstup company lookupu, nezávislý od zdroja (ARES/Finstat/RPO).
  */
 final readonly class CompanyData implements JsonSerializable
 {

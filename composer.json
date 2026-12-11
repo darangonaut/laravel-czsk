@@ -1,7 +1,25 @@
 {
     "name": "markuska/laravel-czsk",
-    "description": "Validácie a lookupy českých a slovenských identifikátorov pre Laravel — IČO, DIČ, IČ DPH, rodné číslo, IBAN + ARES/Finstat company lookup.",
-    "keywords": ["laravel", "czech", "slovak", "ico", "dic", "rodne-cislo", "iban", "ares", "validation"],
+    "description": "Validácie a lookupy českých a slovenských identifikátorov pre Laravel — IČO, DIČ, IČ DPH, rodné číslo, IBAN + ARES/Finstat/RPO company lookup.",
+    "keywords": [
+        "laravel",
+        "laravel-package",
+        "czech",
+        "slovak",
+        "czech-republic",
+        "slovakia",
+        "ico",
+        "dic",
+        "ic-dph",
+        "vat",
+        "rodne-cislo",
+        "birth-number",
+        "iban",
+        "ares",
+        "finstat",
+        "rpo",
+        "validation"
+    ],
     "homepage": "https://github.com/darangonaut/laravel-czsk",
     "license": "MIT",
     "authors": [
@@ -12,9 +30,14 @@
             "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/darangonaut/laravel-czsk/issues",
+        "source": "https://github.com/darangonaut/laravel-czsk"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
         "spatie/laravel-package-tools": "^1.16"
     },
@@ -57,8 +80,9 @@
             "aliases": {
                 "Czsk": "Markuska\\Czsk\\Facades\\Czsk"
             }
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
         }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }
 }
