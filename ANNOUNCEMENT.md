@@ -45,7 +45,7 @@ I kept rewriting the same IČO/DIČ/IBAN validators across projects, and the exi
 - SK via **Finstat** (API key) with automatic fallback to the free **RPO** API of the Slovak statistics office
 - Caching, typed exceptions, country auto-detection
 
-**Quality:** 47 Pest tests against real registry samples, PHPStan level 8, Pint, CI across PHP 8.2–8.4 × Laravel 12/13.
+**Quality:** 54 Pest tests against real registry samples, PHPStan level 8, Pint, CI across PHP 8.2–8.4 × Laravel 12/13.
 
 ```bash
 composer require markuska/laravel-czsk

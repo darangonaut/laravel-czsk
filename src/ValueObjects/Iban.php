@@ -78,10 +78,21 @@ final readonly class Iban implements Stringable
      * @param  string  $prefix  predčíslie (0–6 číslic), môže byť prázdne
      * @param  string  $number  číslo účtu (až 10 číslic)
      * @param  string  $country  "CZ" alebo "SK"
+     *
+     * @throws InvalidIdentifierException pri nečíselnom/príliš dlhom vstupe alebo inej krajine
      */
     public static function fromBankAccount(string $bankCode, string $prefix, string $number, string $country = 'CZ'): self
     {
         $country = strtoupper($country);
+
+        // Tuzemský formát BBAN (kód banky + predčíslie + číslo) majú len CZ a SK.
+        if (! in_array($country, ['CZ', 'SK'], true)
+            || ! preg_match('/^\d{1,4}$/', $bankCode)
+            || ! preg_match('/^\d{0,6}$/', $prefix)
+            || ! preg_match('/^\d{1,10}$/', $number)) {
+            throw InvalidIdentifierException::for('číslo účtu', ($prefix !== '' ? $prefix.'-' : '').$number.'/'.$bankCode);
+        }
+
         $bban = str_pad($bankCode, 4, '0', STR_PAD_LEFT)
             .str_pad($prefix, 6, '0', STR_PAD_LEFT)
             .str_pad($number, 10, '0', STR_PAD_LEFT);

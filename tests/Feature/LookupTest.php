@@ -86,3 +86,58 @@ it('falls back to RPO for SK lookups without a Finstat key', function () {
         ->and($company->zip)->toBe('82108')
         ->and($company->source)->toBe('rpo');
 });
+
+it('maps the RPO establishment date string to registeredAt', function () {
+    config()->set('czsk.lookup.finstat.api_key', null);
+
+    Http::fake([
+        'api.statistics.sk/*' => Http::response([
+            'results' => [[
+                'fullNames' => [['value' => 'Orange Slovensko, a.s.', 'validFrom' => '2002-03-08']],
+                'establishment' => '1996-05-07',
+                'legalForms' => [['value' => ['code' => '121', 'value' => 'Akciová spoločnosť']]],
+            ]],
+        ]),
+    ]);
+
+    $company = Czsk::companySk('35697270');
+
+    expect($company->registeredAt?->format('Y-m-d'))->toBe('1996-05-07')
+        ->and($company->legalForm)->toBe('Akciová spoločnosť')
+        ->and($company->active)->toBeTrue();
+});
+
+it('signs Finstat requests like the official client and maps the XML', function () {
+    config()->set('czsk.lookup.finstat.api_key', 'pub');
+    config()->set('czsk.lookup.finstat.private_key', 'priv');
+
+    Http::fake([
+        'www.finstat.sk/api/detail' => Http::response(
+            '<?xml version="1.0"?><DetailResult><Ico>35697270</Ico><Name>Orange Slovensko, a.s.</Name>'
+            .'<Street>Metodova</Street><StreetNumber>8</StreetNumber><ZipCode>82108</ZipCode><City>Bratislava</City>'
+            .'<Created>1996-05-07T00:00:00</Created><SuspendedAsPerson>false</SuspendedAsPerson></DetailResult>'
+        ),
+    ]);
+
+    $company = Czsk::companySk('35697270');
+
+    expect($company->name)->toBe('Orange Slovensko, a.s.')
+        ->and($company->street)->toBe('Metodova 8')
+        ->and($company->active)->toBeTrue()
+        ->and($company->registeredAt?->format('Y-m-d'))->toBe('1996-05-07')
+        ->and($company->source)->toBe('finstat');
+
+    Http::assertSent(fn ($request) => $request->url() === 'https://www.finstat.sk/api/detail'
+        && $request['Hash'] === hash('sha256', 'SomeSalt+pub+priv++35697270+ended'));
+});
+
+it('accepts timeouts and retries given as strings (env values)', function () {
+    config()->set('czsk.lookup.ares.timeout', '5');
+    config()->set('czsk.lookup.ares.retries', '1');
+
+    Http::fake([
+        'ares.gov.cz/*' => Http::response(['ico' => '27074358', 'obchodniJmeno' => 'Asseco Central Europe, a.s.']),
+    ]);
+
+    expect(Czsk::companyCz('27074358')->name)->toBe('Asseco Central Europe, a.s.');
+});

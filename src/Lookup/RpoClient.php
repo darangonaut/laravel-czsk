@@ -69,7 +69,6 @@ class RpoClient implements CompanyProvider
     {
         $name = $this->current($entity['fullNames'] ?? [])['value'] ?? '';
         $address = $this->current($entity['addresses'] ?? []);
-        $establishment = $this->current($entity['establishment'] ?? []);
         $termination = $entity['termination'] ?? null;
 
         $zip = null;
@@ -87,8 +86,9 @@ class RpoClient implements CompanyProvider
             city: isset($address['municipality']['value']) ? (string) $address['municipality']['value'] : null,
             zip: $zip,
             country: 'SK',
-            legalForm: isset($entity['legalForms']) ? ($this->current($entity['legalForms'])['value'] ?? null) : null,
-            registeredAt: $this->date($establishment['validFrom'] ?? null),
+            legalForm: $this->legalForm($entity['legalForms'] ?? null),
+            // RPO vracia dátum vzniku ako reťazec "YYYY-MM-DD".
+            registeredAt: $this->date($entity['establishment'] ?? null),
             active: $termination === null,
             source: 'rpo',
         );
@@ -115,6 +115,20 @@ class RpoClient implements CompanyProvider
         $last = end($items);
 
         return is_array($last) ? $last : [];
+    }
+
+    /**
+     * legalForms[].value je v RPO objekt {code, value}; vráti textový názov.
+     */
+    private function legalForm(mixed $legalForms): ?string
+    {
+        $value = $this->current($legalForms)['value'] ?? null;
+
+        if (is_array($value)) {
+            $value = $value['value'] ?? null;
+        }
+
+        return is_string($value) ? $value : null;
     }
 
     private function date(mixed $value): ?DateTimeImmutable

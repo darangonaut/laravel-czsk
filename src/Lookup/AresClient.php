@@ -35,8 +35,8 @@ class AresClient implements CompanyProvider
 
         try {
             $response = Http::baseUrl($this->config['base_url'])
-                ->timeout($this->config['timeout'])
-                ->retry($this->config['retries'], 200, throw: false)
+                ->timeout((int) $this->config['timeout'])
+                ->retry((int) $this->config['retries'], 200, throw: false)
                 ->acceptJson()
                 ->get("/ekonomicke-subjekty/{$ico}");
         } catch (ConnectionException $e) {

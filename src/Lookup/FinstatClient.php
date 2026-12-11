@@ -16,8 +16,8 @@ use Throwable;
 /**
  * SK provider nad Finstat API v3 (vyžaduje platený API kľúč + privátny kľúč).
  *
- * Podpis požiadavky podľa Finstat dokumentácie:
- *   Hash = base64( sha256( "SomeSalt" + apiKey + privateKey + ico + "ended" ) )
+ * Podpis požiadavky podľa oficiálneho Finstat klienta (ComputeVerificationHash):
+ *   Hash = hex( sha256( "SomeSalt+{apiKey}+{privateKey}++{ico}+ended" ) )
  *
  * Pozn.: integráciu treba overiť proti reálnemu kľúču — bez neho je dostupná
  * len cesta „not configured". Mapovanie je preto defenzívne.
@@ -47,11 +47,11 @@ class FinstatClient implements CompanyProvider
 
         $ico = Ico::make($ico)->value;
         $apiKey = (string) $this->config['api_key'];
-        $hash = base64_encode(hash('sha256', 'SomeSalt'.$apiKey.$this->config['private_key'].$ico.'ended', true));
+        $hash = self::verificationHash($apiKey, (string) $this->config['private_key'], $ico);
 
         try {
             $response = Http::baseUrl($this->config['base_url'])
-                ->timeout($this->config['timeout'])
+                ->timeout((int) $this->config['timeout'])
                 ->asForm()
                 ->post('/detail', [
                     'ico' => $ico,
@@ -73,6 +73,14 @@ class FinstatClient implements CompanyProvider
         }
 
         return $this->map($response->body(), $ico);
+    }
+
+    /**
+     * Overovací hash požiadavky — hex SHA-256, rovnako ako oficiálny klient.
+     */
+    public static function verificationHash(string $apiKey, string $privateKey, string $parameter): string
+    {
+        return hash('sha256', sprintf('SomeSalt+%s+%s++%s+ended', $apiKey, $privateKey, $parameter));
     }
 
     private function map(string $body, string $ico): CompanyData
@@ -101,7 +109,8 @@ class FinstatClient implements CompanyProvider
             registeredAt: $registered !== null
                 ? (DateTimeImmutable::createFromFormat('Y-m-d\TH:i:s', substr($registered, 0, 19)) ?: null)
                 : null,
-            active: ($get('SuspendedAsPerson') === null && $get('Cancelled') === null),
+            // SuspendedAsPerson je "true"/"false", Cancelled je dátum zániku.
+            active: $get('SuspendedAsPerson') !== 'true' && $get('Cancelled') === null,
             source: 'finstat',
         );
     }
