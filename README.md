@@ -16,17 +16,6 @@ reálnym vzorkám z verejných registrov (pozri `tests/`).
 composer require markuska/laravel-czsk
 ```
 
-> **Kým balík nie je na Packagiste**, nainštaluješ ho priamo z GitHubu ako VCS
-> repozitár:
->
-> ```bash
-> composer config repositories.laravel-czsk vcs https://github.com/darangonaut/laravel-czsk
-> composer require markuska/laravel-czsk:dev-main
-> ```
->
-> Po vydaní na Packagiste stačí repozitár odobrať
-> (`composer config --unset repositories.laravel-czsk`) a prejsť na `^1.0`.
-
 Package sa autoregistruje (Laravel package discovery). Voliteľne publikuj config:
 
 ```bash
