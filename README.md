@@ -22,7 +22,7 @@ Package sa autoregistruje (Laravel package discovery). Voliteľne publikuj confi
 php artisan vendor:publish --tag=czsk-config
 ```
 
-Podporované: **PHP 8.2–8.4**, **Laravel 11 & 12**.
+Podporované: **PHP 8.2–8.4**, **Laravel 12 & 13** (Laravel 13 vyžaduje PHP 8.3+).
 
 ## Validácia
 

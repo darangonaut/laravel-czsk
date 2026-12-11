@@ -14,7 +14,7 @@ Packagist: https://packagist.org/packages/markuska/laravel-czsk
 > ✅ Company lookup via ARES (CZ) + Finstat/RPO (SK)
 > ✅ Validation Rules (cs/sk/en), Eloquent casts, value objects
 >
-> Laravel 11/12 · PHP 8.2–8.4 · PHPStan L8
+> Laravel 12/13 · PHP 8.2–8.4 · PHPStan L8
 >
 > composer require markuska/laravel-czsk
 >
@@ -45,7 +45,7 @@ I kept rewriting the same IČO/DIČ/IBAN validators across projects, and the exi
 - SK via **Finstat** (API key) with automatic fallback to the free **RPO** API of the Slovak statistics office
 - Caching, typed exceptions, country auto-detection
 
-**Quality:** 47 Pest tests against real registry samples, PHPStan level 8, Pint, CI across PHP 8.2–8.4 × Laravel 11/12.
+**Quality:** 47 Pest tests against real registry samples, PHPStan level 8, Pint, CI across PHP 8.2–8.4 × Laravel 12/13.
 
 ```bash
 composer require markuska/laravel-czsk
@@ -72,4 +72,4 @@ A note on accuracy: SK DIČ/IČ DPH has no officially published checksum, so by 
 
 **Description:**
 
-laravel-czsk is a Laravel package for Czech and Slovak business identifiers. It validates IČO, DIČ, IČ DPH, rodné číslo (birth number) and IBAN, generates IBANs from domestic account numbers, and looks up company data from the public ARES registry (CZ) and Finstat/RPO (SK). It ships Validation Rules with cs/sk/en messages, Eloquent casts, and immutable value objects. Tested with Pest against real registry samples, PHPStan level 8, supporting PHP 8.2–8.4 and Laravel 11/12.
+laravel-czsk is a Laravel package for Czech and Slovak business identifiers. It validates IČO, DIČ, IČ DPH, rodné číslo (birth number) and IBAN, generates IBANs from domestic account numbers, and looks up company data from the public ARES registry (CZ) and Finstat/RPO (SK). It ships Validation Rules with cs/sk/en messages, Eloquent casts, and immutable value objects. Tested with Pest against real registry samples, PHPStan level 8, supporting PHP 8.2–8.4 and Laravel 12/13.
